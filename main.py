@@ -1,23 +1,29 @@
 # pip install -U spacy
 # python -m spacy download en_core_web_sm
+# python -m spacy download xx_ent_wiki_sm
 import spacy
 
 # Load English tokenizer, tagger, parser and NER
-nlp = spacy.load("en_core_web_sm")
+# nlp = spacy.load("en_core_web_sm")
+# Load multilingual model (includes Serbian)
+nlp = spacy.load("xx_ent_wiki_sm")
 
-# Process whole documents
-text = ("When Sebastian Thrun started working on self-driving cars at "
-        "Google in 2007, few people outside of the company took him "
-        "seriously. “I can tell you very senior CEOs of major American "
-        "car companies would shake my hand and turn away because I wasn’t "
-        "worth talking to,” said Thrun, in an interview with Recode earlier "
-        "this week. Sebastian Thrun is a good person.")
+# Example Serbian text
+text = ("Kada je Sebastian Thrun počeo da radi na automobilima bez vozača "
+        "u Google-u 2007. godine, malo ljudi van kompanije ga je shvatalo "
+        "ozbiljno. „Mogu da vam kažem da su vrlo visoki direktori velikih "
+        "američkih automobilskih kompanija stiskali moju ruku i okretali se "
+        "jer nisam bio vredan razgovora,“ rekao je Thrun u intervjuu ove "
+        "nedelje. Sebastian Thrun je dobra osoba. Sebastian Thrunova genetska" 
+        "predispozicija je povećala šansu da bude alkoholičar")
+# Process text
 doc = nlp(text)
 
-# Analyze syntax
-print("Noun phrases:", [chunk.text for chunk in doc.noun_chunks])
-print("Verbs:", [token.lemma_ for token in doc if token.pos_ == "VERB"])
+# Analyze syntax (POS tags will be less accurate than for English)
+#print("Noun phrases:", [chunk.text for chunk in doc.noun_chunks])
+#print("Verbs:", [token.lemma_ for token in doc if token.pos_ == "VERB"])
 
-# Find named entities, phrases and concepts
+# Named entities
 for entity in doc.ents:
     print(entity.text, entity.label_)
+
